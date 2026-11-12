@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 254ee96669b4dc84f997ffd6b5424e48, type: 3}
+  m_Name: Default
+  m_EditorClassIdentifier: Assembly-CSharp::TilePropDataSO
+  locationType: 0
+  spawnData:
+  - prefabs:
+    - {fileID: 3797832088197409590, guid: d81b436632a3e4143ae168c748dd2685, type: 3}
+    minAmount: 2
+    maxAmount: 2
+    isEnemy: 1
+  - prefabs:
+    - {fileID: 5495968749513584593, guid: 98e3ff4e4a0da8340b7610b7bfba757c, type: 3}
+    minAmount: 6
+    maxAmount: 8
+    isEnemy: 0
+  - prefabs:
+    - {fileID: 3392418562399636512, guid: 4d012f66312eeef4fa6db736037b941c, type: 3}
+    minAmount: 6
+    maxAmount: 8
+    isEnemy: 0
+  locationName: Battle
+  defaultChance: 0
+  chanceIncreasePerLevel: 0

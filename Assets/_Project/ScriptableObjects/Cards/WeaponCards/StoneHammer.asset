@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c6ee323f9c23c9e4b90678e139fb5969, type: 3}
+  m_Name: StoneHammer
+  m_EditorClassIdentifier: Assembly-CSharp::InteractCardSO
+  sprite: {fileID: 21300000, guid: f32bd9932f131f0438e049f82e3194be, type: 3}
+  cardName: Stone Hammer
+  description: Deals 55 damage to the target
+  useLimit: 1
+  staminaCost: 2
+  damage: 48
+  targetAllInColumn: 0
+  woodGathering: 0
+  stoneGathering: 0
+  buildingPrefab: {fileID: 0}
+  craftingMaterials:
+  - cardSO: {fileID: 11400000, guid: 9bca1dd253e9b3841895bda027af2813, type: 2}
+    amount: 2
+  - cardSO: {fileID: 11400000, guid: c18d0e92e4022894fa39f21a04bf8b9c, type: 2}
+    amount: 2

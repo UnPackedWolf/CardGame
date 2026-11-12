@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c6ee323f9c23c9e4b90678e139fb5969, type: 3}
+  m_Name: StoneBlade
+  m_EditorClassIdentifier: Assembly-CSharp::InteractCardSO
+  sprite: {fileID: 21300000, guid: 25322cc2e9b1c374fa059fc443828215, type: 2}
+  cardName: Stone Blade
+  description: Deals 8 damage to the target
+  useLimit: 1
+  staminaCost: 1
+  damage: 8
+  targetAllInColumn: 0
+  woodGathering: 0
+  stoneGathering: 0
+  buildingPrefab: {fileID: 0}
+  craftingMaterials:
+  - cardSO: {fileID: 11400000, guid: c18d0e92e4022894fa39f21a04bf8b9c, type: 2}
+    amount: 1
