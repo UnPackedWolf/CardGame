@@ -42,13 +42,9 @@ public class Card {
         usesLeft--;
 
         OnUsesLeftChanged?.Invoke(this, EventArgs.Empty);
-        if(IsDepleted) RemoveCard();
+        if(IsDepleted) CardManager.Instance.RemoveCard(this);
         return true;
     }
 
-    public void RemoveCard()
-    {
-        CardManager.Instance.RemoveCard(this);
-        OnCardRemoved?.Invoke(this, EventArgs.Empty);
-    }
+    public void InvokeRemoveCard() => OnCardRemoved?.Invoke(this, EventArgs.Empty);
 }

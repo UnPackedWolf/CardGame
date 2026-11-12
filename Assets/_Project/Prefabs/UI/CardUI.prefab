@@ -39,11 +39,11 @@ RectTransform:
   - {fileID: 2875090169817687514}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 200, y: 300}
-  m_Pivot: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1169150106424013620
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -114,6 +114,7 @@ MonoBehaviour:
   staminaCostText: {fileID: 6236892905739841524}
   useCountText: {fileID: 335806981483996564}
   sprite: {fileID: 2861088505700325611}
+  moveSpeed: 15
 --- !u!1 &2918439426252061818
 GameObject:
   m_ObjectHideFlags: 0

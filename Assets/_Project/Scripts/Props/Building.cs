@@ -60,7 +60,7 @@ public class Building : MonoBehaviour, IInteractCardTarget {
         currentInput = card.CardSO;
         turnsToCraft = recipe.turnsToCraft;
 
-        card.RemoveCard();
+        card.InvokeRemoveCard();
 
         return true;
     }

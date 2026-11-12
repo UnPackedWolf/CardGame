@@ -3,14 +3,15 @@ using System.Collections.Generic;
 using UnityEngine;
 
 public class OnRecipeUnlockedArgs : EventArgs { public CardSO recipe; }
+public class OnCardAddedArgs : EventArgs { public Card card; }
 public class CardManager : MonoBehaviour {
     
     public event EventHandler<OnRecipeUnlockedArgs> OnRecipeUnlocked;
+    public event EventHandler<OnCardAddedArgs> OnCardAdded;
 
     public static CardManager Instance { get; private set; }
     public IReadOnlyList<CardSO> UnlockedRecipes => unlockedRecipes;
 
-    [SerializeField] DraggableCardUI cardUIPrefab;
     [SerializeField] Transform cardsLayout;
     [SerializeField] CardSO[] startingCards;
     [SerializeField] List<CardSO> startingRecipes;
@@ -26,7 +27,6 @@ public class CardManager : MonoBehaviour {
     void Start() {
         foreach (var cardSO in startingCards) AddCard(cardSO);
         foreach (var recipe in allRecipes) lockedRecipes.Add(recipe);
-
         foreach (var recipe in startingRecipes) UnlockRecipe(recipe);
     }
 
@@ -34,7 +34,7 @@ public class CardManager : MonoBehaviour {
     {
         var card = new Card(cardSO);
         cards.Add(card);
-        Instantiate(cardUIPrefab, cardsLayout).Init(card);
+        OnCardAdded?.Invoke(this, new OnCardAddedArgs() { card = card });
     }
 
     public bool TryAddCard(CardSO cardSO, int amount = 1){
@@ -45,7 +45,11 @@ public class CardManager : MonoBehaviour {
         return true;
     }
 
-    public void RemoveCard(Card card) => cards.Remove(card);
+    public void RemoveCard(Card card)
+    {
+        card.InvokeRemoveCard();
+        cards.Remove(card);
+    }
 
     public List<CardSO> GetRandomLockedRecies(int count)
     {
@@ -101,7 +105,7 @@ public class CardManager : MonoBehaviour {
             if (isRecipe)
             {
                 AddCard(cardSO);
-                foreach (var material in givenCards) material.RemoveCard();
+                foreach (var material in givenCards) RemoveCard(material);
                 return true;
             }
         }
