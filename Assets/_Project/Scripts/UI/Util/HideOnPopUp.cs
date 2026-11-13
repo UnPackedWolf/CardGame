@@ -8,6 +8,7 @@ public class HideOnPopUp : MonoBehaviour {
     {
         PopUpUI.OnPopUpShown += OnPopUpShown;  
         PopUpUI.OnPopUpHidden += OnPopUpHidden;
+        cacheState = gameObject.activeSelf;
     }
 
     void OnPopUpShown(object sender, System.EventArgs e)

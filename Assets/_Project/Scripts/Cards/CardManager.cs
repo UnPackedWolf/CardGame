@@ -11,8 +11,8 @@ public class CardManager : MonoBehaviour {
 
     public static CardManager Instance { get; private set; }
     public IReadOnlyList<CardSO> UnlockedRecipes => unlockedRecipes;
+    public IReadOnlyList<Card> Cards => cards;
 
-    [SerializeField] Transform cardsLayout;
     [SerializeField] CardSO[] startingCards;
     [SerializeField] List<CardSO> startingRecipes;
     [SerializeField] List<CardSO> allRecipes;

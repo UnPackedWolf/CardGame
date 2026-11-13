@@ -1,8 +1,12 @@
-using System;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class CardHandUI : MonoBehaviour {
+
+    public IReadOnlyList<HandCardUI> CarriedCards => carriedCards;
+    public RectTransform Rt => rt;
+
+    public HandCardUI HoveredCard { get; set; }
 
     [SerializeField] HandCardUI cardPrefab;
     [SerializeField] float cardSpacing = 140f;
@@ -11,10 +15,18 @@ public class CardHandUI : MonoBehaviour {
     [SerializeField] float arcHeight = 50f;
 
     readonly List<HandCardUI> cards = new();
+    readonly List<HandCardUI> carriedCards = new();
+    RectTransform rt;
+
+    void Awake() {
+        rt = (RectTransform)transform;
+    }
 
     void Start()
     {
         CardManager.Instance.OnCardAdded += OnCardAdded;
+        if(cards.Count == 0 && CardManager.Instance.Cards.Count > 0)
+            foreach(var card in CardManager.Instance.Cards) AddCard(card);
     }
 
     void OnCardAdded(object sender, OnCardAddedArgs e)
@@ -22,9 +34,9 @@ public class CardHandUI : MonoBehaviour {
         AddCard(e.card);
     }
 
-    public HandCardUI AddCard(Card card) {
+    HandCardUI AddCard(Card card) {
         var cardUI = Instantiate(cardPrefab, transform);
-        cardUI.Init(card);
+        cardUI.Init(card, this);
         cards.Add(cardUI);
         Layout();
 
@@ -36,11 +48,6 @@ public class CardHandUI : MonoBehaviour {
         cards.Remove(card);
         Destroy(card.gameObject);
         Layout();
-    }
-
-    public void RefreshSiblingOrder() {
-        for (int i = 0; i < cards.Count; i++)
-            cards[i].transform.SetSiblingIndex(i);
     }
 
     void Layout() {
@@ -57,4 +64,26 @@ public class CardHandUI : MonoBehaviour {
         }
         RefreshSiblingOrder();
     }
+
+    public void ConfirmCraft()
+    {
+        List<Card> materials = new();
+        foreach(var card in carriedCards) 
+            materials.Add(card.Card);
+        CardManager.Instance.TryCraftCard(materials);
+    }
+
+    public void RefreshSiblingOrder() {
+        for (int i = 0; i < cards.Count; i++)
+            cards[i].transform.SetSiblingIndex(i);
+    }
+
+    public void AddCarriedCard(HandCardUI card) {
+        carriedCards.Add(card);
+    }
+
+    public void RemoveCarriedCard(HandCardUI card) {
+        carriedCards.Remove(card);
+    }
+
 }
