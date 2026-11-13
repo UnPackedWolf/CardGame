@@ -11,7 +11,6 @@ public class HandCardUI : MonoBehaviour, IPointerDownHandler, IPointerEnterHandl
     public float TargetRot { get; set; }
 
     [SerializeField] SoundEffect cardHoverSound;
-    [SerializeField] SoundEffect cardDropSound;
     [SerializeField] CardUI cardUI;
     [SerializeField] Image cardBody;
     [SerializeField] Vector2 carriedStackOffset = new Vector2(30f, -20f); // per-card offset, in canvas units
@@ -45,7 +44,7 @@ public class HandCardUI : MonoBehaviour, IPointerDownHandler, IPointerEnterHandl
     void Awake() {
         rt = (RectTransform)transform;
     }
-
+    
     void OnDisable() {
         if (isCarried) EndCarry(false);
 
@@ -55,8 +54,7 @@ public class HandCardUI : MonoBehaviour, IPointerDownHandler, IPointerEnterHandl
         ClearHighlight();
     }
 
-    void OnEnable()
-    {
+    void OnEnable() {
         if(!isCarried) cardBody.raycastTarget = true;
     }
 
