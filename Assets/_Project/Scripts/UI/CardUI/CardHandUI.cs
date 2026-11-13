@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class CardHandUI : MonoBehaviour {
 
-    public IReadOnlyList<HandCardUI> CarriedCards => carriedCards;
+    public List<HandCardUI> CarriedCards => carriedCards;
     public RectTransform Rt => rt;
 
     public HandCardUI HoveredCard { get; set; }

@@ -233,6 +233,13 @@ MonoBehaviour:
   dragThreshold: 10
   hoverLift: 300
   hoverScale: 1.15
+  centerSpeed: 20
+  shrinkStartY: 0.1
+  shrinkEndY: 0.25
+  minCarriedScale: 0.6
+  scaleSpeed: 15
+  carriedStackOffset: {x: 60, y: -120}
+  stackSpeed: 15
 --- !u!114 &3325310415730175045 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 1135909269715295005, guid: ec9edd5d7f7483d4680d2a1593847181, type: 3}
