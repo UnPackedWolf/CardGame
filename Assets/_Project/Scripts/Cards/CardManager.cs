@@ -51,7 +51,7 @@ public class CardManager : MonoBehaviour {
         cards.Remove(card);
     }
 
-    public List<CardSO> GetRandomLockedRecies(int count)
+    public List<CardSO> GetRandomLockedRecipes(int count)
     {
         count = Math.Min(count, lockedRecipes.Count);
 

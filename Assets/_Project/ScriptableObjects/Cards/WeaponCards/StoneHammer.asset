@@ -14,10 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::InteractCardSO
   sprite: {fileID: 21300000, guid: f32bd9932f131f0438e049f82e3194be, type: 3}
   cardName: Stone Hammer
-  description: Deals 48 damage to the target
+  description: Deals 40 damage to the target
   useLimit: 1
   staminaCost: 2
-  damage: 48
+  damage: 40
   targetAllInColumn: 0
   woodGathering: 0
   stoneGathering: 0
@@ -26,4 +26,4 @@ MonoBehaviour:
   - cardSO: {fileID: 11400000, guid: 9bca1dd253e9b3841895bda027af2813, type: 2}
     amount: 2
   - cardSO: {fileID: 11400000, guid: c18d0e92e4022894fa39f21a04bf8b9c, type: 2}
-    amount: 3
+    amount: 2

@@ -25,7 +25,7 @@ public class UnlockRecipeUI : MonoBehaviour {
 
     void Show()
     {
-        var unlockOptions = CardManager.Instance.GetRandomLockedRecies(RecipeOptionsUI.Count);
+        var unlockOptions = CardManager.Instance.GetRandomLockedRecipes(RecipeOptionsUI.Count);
         if(unlockOptions.Count == 0) return;
 
         foreach (var button in RecipeOptionsUI)

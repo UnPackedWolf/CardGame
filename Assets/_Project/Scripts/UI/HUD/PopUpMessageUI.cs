@@ -15,6 +15,10 @@ public class PopUpMessageUI : MonoBehaviour {
         Instance = this;
     }
 
+    void OnDisable() {
+        messageText.text = "";
+    }
+
     public void ShowMessage(string message)
     {
         if(currentRoutine != null) StopCoroutine(currentRoutine);

@@ -5,6 +5,7 @@ using UnityEngine.UI;
 
 public class PauseMenu : MonoBehaviour {
     
+    [SerializeField] Button pauseButton;
     [SerializeField] Button playButton;
     [SerializeField] Button quitButton;
     [SerializeField] Slider volumeSlider;
@@ -16,6 +17,7 @@ public class PauseMenu : MonoBehaviour {
     void Start() {
         Show();
 
+        pauseButton.onClick.AddListener(() => Show());
         playButton.onClick.AddListener(() => StartGame());
         quitButton.onClick.AddListener(() => Application.Quit());
         volumeSlider.onValueChanged.AddListener((value) => SfxManager.Instance.GlobalVolume = value);

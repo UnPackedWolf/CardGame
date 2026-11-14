@@ -14,10 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CardSO
   sprite: {fileID: 21300000, guid: ed25f8e855c994f45abcf888dd258215, type: 3}
   cardName: Stone Pickaxe
-  description: Collects 2 stone when used on rocks / Deals 8 damage
+  description: Collects 2 stone when used on rocks / Deals 6 damage
   useLimit: 4
   staminaCost: 1
-  damage: 8
+  damage: 6
   targetAllInColumn: 0
   woodGathering: 0
   stoneGathering: 2

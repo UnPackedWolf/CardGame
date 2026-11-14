@@ -14,10 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CardSO
   sprite: {fileID: 21300000, guid: 157cdfb25adf1724086053f63435bd9f, type: 3}
   cardName: Stone Axe
-  description: Collects 2 wood when used on trees / Deals 8 damage
+  description: Collects 2 wood when used on trees / Deals 6 damage
   useLimit: 4
   staminaCost: 1
-  damage: 8
+  damage: 6
   targetAllInColumn: 0
   woodGathering: 2
   stoneGathering: 0

@@ -1,7 +1,7 @@
 Weapon - Damage Per Stamina - Damage Per Resource
 
-Stone Pick(axe) - 8 - ~11 (32/3)
+Stone Pick(axe) - 6 - 8 (24/3)
 Stone Blade/Wooden Spear - 8 - 8 (8/1)
 Stone Knife - 10 - 15 (30/3)
 Stone Spear - 10~20 - 10~20 (30~60/3)
-Stone Hammer - 24 - 9.6 (48/5)
+Stone Hammer - 20 - 10 (40/4)
