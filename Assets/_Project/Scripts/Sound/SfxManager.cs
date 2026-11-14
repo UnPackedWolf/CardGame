@@ -9,7 +9,7 @@ public class SfxManager : MonoBehaviour
     [SerializeField] int poolSize = 8;
     [SerializeField] SoundEffect invalidActionSfx;
 
-    float globalVolume = 1f;
+    float globalVolume = 0.5f;
     AudioSource[] sources;
 
     private void Awake()

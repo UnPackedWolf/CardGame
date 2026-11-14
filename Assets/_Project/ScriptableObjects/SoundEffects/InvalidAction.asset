@@ -14,6 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SoundEffect
   clips:
   - {fileID: 8300000, guid: ccbd03b2aeb125b43b494e41efe592d9, type: 3}
-  volume: 0.05
+  volume: 0.5
   minPitch: 1
   maxPitch: 1

@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::InteractCardSO
   sprite: {fileID: 21300000, guid: f5b9b49b1303feb4ab5d9bf677accdcd, type: 3}
   cardName: Stone Knife
-  description: Deals 12 damage to the target
+  description: Deals 10 damage to the target
   useLimit: 3
   staminaCost: 1
   damage: 10

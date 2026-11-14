@@ -14,12 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::InteractCardSO
   sprite: {fileID: 21300000, guid: 925e17bb408fd80449c04f579a860745, type: 3}
   cardName: Interact
-  description: 'Deals 2 Damage to a target
-
-    Collects 1 wood or stone.'
+  description: Deals 3 Damage to a target / Collects 1 wood or stone
   useLimit: 0
   staminaCost: 1
-  damage: 99
+  damage: 3
   targetAllInColumn: 0
   woodGathering: 1
   stoneGathering: 1

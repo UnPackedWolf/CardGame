@@ -38,7 +38,8 @@ public class Card {
 
         if(!target.TryPlayCard(this)) return false;
 
-        player.ReduceStamina(cardSO.staminaCost);
+        if(GameManager.Instance.CurrentPhase == GamePhase.PlayerTurn) 
+            player.ReduceStamina(cardSO.staminaCost);
         usesLeft--;
 
         OnUsesLeftChanged?.Invoke(this, EventArgs.Empty);

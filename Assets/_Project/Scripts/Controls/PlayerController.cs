@@ -39,13 +39,6 @@ public class PlayerController : MonoBehaviour {
         currentStamina = stamina;
     }
 
-    void Update()
-    {
-        if (Input.GetKeyDown(KeyCode.Space)){
-            EndTurn();
-        } 
-    }
-
     public void Attack()
     {
         animator.SetTrigger(attackHash);

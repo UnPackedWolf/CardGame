@@ -17,7 +17,7 @@ MonoBehaviour:
   description: Deals 10 damage to all enemies on the same column
   useLimit: 3
   staminaCost: 1
-  damage: 9
+  damage: 10
   targetAllInColumn: 1
   woodGathering: 0
   stoneGathering: 0

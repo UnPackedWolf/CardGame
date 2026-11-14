@@ -6,6 +6,11 @@ using UnityEngine.UI;
 
 public class HandCardUI : MonoBehaviour, IPointerDownHandler, IPointerEnterHandler, IPointerExitHandler {
 
+    static Vector2 PointerPosition => Input.mousePosition;
+    static bool LeftPressed        => Input.GetMouseButtonDown(0);
+    static bool LeftReleased       => Input.GetMouseButtonUp(0);
+    static bool CraftPressed       => Input.GetMouseButtonDown(1);
+
     public Card Card => card;
     public Vector2 TargetPos { get; set; }
     public float TargetRot { get; set; }
@@ -161,9 +166,7 @@ public class HandCardUI : MonoBehaviour, IPointerDownHandler, IPointerEnterHandl
         bool isOneCardCarried = handUI.CarriedCards.Count == 1;
         if(isOneCardCarried) UpdateHighlight(pos);
 
-        if (CancelPressed) {
-            EndCarry(false);
-        } else if (CraftPressed) {  
+        if (CraftPressed) {  
             handUI.ConfirmCraft();
         } else if (clickHold) {
             if (LeftPressed && handUI.HoveredCard == null) //second click drops if not hovering another card
@@ -181,18 +184,12 @@ public class HandCardUI : MonoBehaviour, IPointerDownHandler, IPointerEnterHandl
         
         handUI.RemoveCarriedCard(this);
 
-        if (tryUse && TryGetTarget(PointerPosition, out var target))
+        if (tryUse && TryGetTarget(Input.mousePosition, out var target))
             card.TryUseCard(target);
 
         ClearHighlight();
         handUI.RefreshSiblingOrder();
     }
-
-    static Vector2 PointerPosition => Input.mousePosition;
-    static bool LeftPressed        => Input.GetMouseButtonDown(0);
-    static bool LeftReleased       => Input.GetMouseButtonUp(0);
-    static bool CancelPressed      => Input.GetKeyDown(KeyCode.Escape);
-    static bool CraftPressed       => Input.GetMouseButtonDown(1);
  
     // ---------- Targeting ----------
     void UpdateHighlight(Vector2 screenPos) {
@@ -223,12 +220,7 @@ public class HandCardUI : MonoBehaviour, IPointerDownHandler, IPointerEnterHandl
 
         var filter = ContactFilter2D.noFilter;
 
-        int count = Physics2D.OverlapBox(
-            worldPos,
-            boxSize,
-            cam.transform.eulerAngles.z,
-            filter,
-            colBuffer);
+        int count = Physics2D.OverlapBox(worldPos, boxSize, cam.transform.eulerAngles.z, filter, colBuffer);
 
         seenTargets.Clear();
         float bestSqrDist = float.MaxValue;
