@@ -6,6 +6,7 @@ using Random = UnityEngine.Random;
 public class LevelManager : MonoBehaviour {
     
     public event EventHandler OnChoicesGenerated;
+    public event EventHandler OnLocationChosen;
 
     public static LevelManager Instance { get; private set; }
     public IReadOnlyCollection<LocationDataSO> NextChoices => nextChoices;
@@ -23,7 +24,6 @@ public class LevelManager : MonoBehaviour {
 
     void Awake()
     {
-        if (Instance != null && Instance != this) { Destroy(gameObject); return; }
         Instance = this;
 
         foreach (var loc in locationTypes)
@@ -91,6 +91,7 @@ public class LevelManager : MonoBehaviour {
         currentLevel++;
         
         PropSpawner.Instance.Spawn(currentLocation.locationType);
+        OnLocationChosen?.Invoke(this, EventArgs.Empty);
     }
 
     List<T> Shuffle<T>(List<T> list)

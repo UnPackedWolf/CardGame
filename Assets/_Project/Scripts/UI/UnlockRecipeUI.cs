@@ -22,7 +22,6 @@ public class UnlockRecipeUI : MonoBehaviour {
         var unlockOptions = CardManager.Instance.GetRandomLockedRecies(RecipeOptionsUI.Count);
         if(unlockOptions.Count == 0) return;
 
-        parent.Show();
         foreach (var button in RecipeOptionsUI)
             button.gameObject.SetActive(false);
 
@@ -33,6 +32,8 @@ public class UnlockRecipeUI : MonoBehaviour {
             RecipeOptionsUI[i].Init(unlockOptions[i]);
             RecipeOptionsUI[i].GetComponentInChildren<Button>().onClick.AddListener(() => UnlockRecipe(unlockOptions[captureIndex]));
         }
+
+        parent.Show();
     }
 
     void UnlockRecipe(CardSO recipe)

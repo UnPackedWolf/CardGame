@@ -12,11 +12,7 @@ public class PopUpMessageUI : MonoBehaviour {
     Coroutine currentRoutine;
 
     void Awake() {
-        if (Instance != null && Instance != this) {
-            Destroy(this);
-        } else {
-            Instance = this;
-        }
+        Instance = this;
     }
 
     public void ShowMessage(string message)

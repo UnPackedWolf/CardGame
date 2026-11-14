@@ -1,25 +1,29 @@
 using UnityEngine;
 
-public class HideOnPopUp : MonoBehaviour {
+public class HideOnPopUp : MonoBehaviour
+{
+    bool wasActive;
 
-    bool cacheState = false;
-
-    void Start()
+    void Awake()
     {
-        PopUpUI.OnPopUpShown += OnPopUpShown;  
+        PopUpUI.OnPopUpShown += OnPopUpShown;
         PopUpUI.OnPopUpHidden += OnPopUpHidden;
-        cacheState = gameObject.activeSelf;
+    }
+
+    void OnDestroy()
+    {
+        PopUpUI.OnPopUpShown -= OnPopUpShown;
+        PopUpUI.OnPopUpHidden -= OnPopUpHidden;
     }
 
     void OnPopUpShown(object sender, System.EventArgs e)
     {
-        cacheState = gameObject.activeSelf;
+        wasActive = gameObject.activeSelf;
         gameObject.SetActive(false);
     }
 
     void OnPopUpHidden(object sender, System.EventArgs e)
     {
-        gameObject.SetActive(cacheState);
+        gameObject.SetActive(wasActive);
     }
-
 }

@@ -23,7 +23,6 @@ public class PropSpawner : MonoBehaviour {
 
     void Awake()
     {
-        if (Instance != null && Instance != this) { Destroy(gameObject); return; }
         Instance = this;
 
         freeEnemySpawnPoints = new List<PropSpawnPoint>(enemySpawnPoints);

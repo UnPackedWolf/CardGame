@@ -40,6 +40,8 @@ public class Enemy : MonoBehaviour, IInteractCardTarget {
 
     void Attack()
     {
+        if(PlayerController.Instance == null) return;
+
         SfxManager.Instance.Play(attackSound);
         animator.SetTrigger(attackHash);
         PlayerController.Instance.TakeDamage(damage);

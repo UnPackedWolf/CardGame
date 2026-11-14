@@ -4,6 +4,7 @@ using UnityEngine;
 public class PlayerController : MonoBehaviour {
 
     public event Action OnPlayerEndTurn;
+    public event Action OnPlayerKilled;
 
     public static PlayerController Instance { get; private set; }
     public int Health => health;
@@ -59,7 +60,10 @@ public class PlayerController : MonoBehaviour {
     public void TakeDamage(int damage)
     {
         currentHealth -= damage;
-        if (currentHealth <= 0) Destroy(gameObject);
+        if (currentHealth <= 0) {
+            Destroy(gameObject);
+            OnPlayerKilled?.Invoke();
+        }
     }
 
     public void EndTurn()

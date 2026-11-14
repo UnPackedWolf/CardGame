@@ -3,12 +3,14 @@ using UnityEngine;
 public class SfxManager : MonoBehaviour
 {
     public static SfxManager Instance { get; private set; }
+    public float GlobalVolume { get { return globalVolume; } set { globalVolume = Mathf.Clamp(value, 0f, 1f);}} 
+
 
     [SerializeField] int poolSize = 8;
-    [SerializeField] float globalVolume = 1f;
     [SerializeField] SoundEffect invalidActionSfx;
 
-    private AudioSource[] sources;
+    float globalVolume = 1f;
+    AudioSource[] sources;
 
     private void Awake()
     {
