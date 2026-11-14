@@ -1171,11 +1171,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5383874905021570390, guid: 8f507c5ffc5ba9c4d8676b68871bde3f, type: 3}
       propertyPath: m_Name
-      value: QuitBtn
+      value: RestartBtn
       objectReference: {fileID: 0}
     - target: {fileID: 7829918229549301903, guid: 8f507c5ffc5ba9c4d8676b68871bde3f, type: 3}
       propertyPath: m_text
-      value: Quit
+      value: Restart
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -3472,7 +3472,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MainMenu
   pauseButton: {fileID: 1142671577}
   playButton: {fileID: 2046392456}
-  quitButton: {fileID: 292338964}
+  restartButton: {fileID: 292338964}
   volumeSlider: {fileID: 1148658501}
   parent: {fileID: 756034387}
   gameHud:

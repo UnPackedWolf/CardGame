@@ -17,7 +17,7 @@ MonoBehaviour:
   description: Deals 3 Damage to a target / Collects 1 wood or stone
   useLimit: 0
   staminaCost: 1
-  damage: 99
+  damage: 3
   targetAllInColumn: 0
   woodGathering: 1
   stoneGathering: 1

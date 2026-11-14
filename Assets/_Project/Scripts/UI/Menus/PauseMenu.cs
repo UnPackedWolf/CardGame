@@ -7,7 +7,7 @@ public class PauseMenu : MonoBehaviour {
     
     [SerializeField] Button pauseButton;
     [SerializeField] Button playButton;
-    [SerializeField] Button quitButton;
+    [SerializeField] Button restartButton;
     [SerializeField] Slider volumeSlider;
     [SerializeField] GameObject parent;
     [SerializeField] GameObject[] gameHud;
@@ -16,10 +16,11 @@ public class PauseMenu : MonoBehaviour {
 
     void Start() {
         Show();
+        restartButton.gameObject.SetActive(false);
 
         pauseButton.onClick.AddListener(() => Show());
         playButton.onClick.AddListener(() => StartGame());
-        quitButton.onClick.AddListener(() => Application.Quit());
+        restartButton.onClick.AddListener(() => SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex));
         volumeSlider.onValueChanged.AddListener((value) => SfxManager.Instance.GlobalVolume = value);
         volumeSlider.value = SfxManager.Instance.GlobalVolume;
     }
@@ -41,9 +42,7 @@ public class PauseMenu : MonoBehaviour {
 
         Hide();
         playButton.GetComponentInChildren<TextMeshProUGUI>().text = "Resume";
-        quitButton.GetComponentInChildren<TextMeshProUGUI>().text = "Back to menu";
-        quitButton.onClick.RemoveAllListeners();
-        quitButton.onClick.AddListener(() => SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex));
+        restartButton.gameObject.SetActive(true);
         isPauseMenu = true;
     }
 
