@@ -70,6 +70,7 @@ public class CardManager : MonoBehaviour {
 
     public void UnlockRecipe(CardSO recipe)
     {
+        if (unlockedRecipes.Contains(recipe)) return;
         unlockedRecipes.Add(recipe);
         lockedRecipes.Remove(recipe);
         OnRecipeUnlocked?.Invoke(this, new OnRecipeUnlockedArgs() { recipe = recipe });

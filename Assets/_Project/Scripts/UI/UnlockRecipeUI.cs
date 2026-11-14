@@ -12,6 +12,12 @@ public class UnlockRecipeUI : MonoBehaviour {
         GameManager.Instance.OnGamePhaseChanged += OnGamePhaseChanged;
     }
 
+    void OnDestroy()
+    {
+        if (GameManager.Instance != null)
+            GameManager.Instance.OnGamePhaseChanged -= OnGamePhaseChanged;
+    }
+
     void OnGamePhaseChanged(object sender, OnGamePhaseChangedArgs e)
     {
         if(e.newPhase == GamePhase.BattleOver) Show();
@@ -27,10 +33,15 @@ public class UnlockRecipeUI : MonoBehaviour {
 
         for (int i = 0; i < unlockOptions.Count; i++)
         {
-            int captureIndex = i;
-            RecipeOptionsUI[i].gameObject.SetActive(true);
-            RecipeOptionsUI[i].Init(unlockOptions[i]);
-            RecipeOptionsUI[i].GetComponentInChildren<Button>().onClick.AddListener(() => UnlockRecipe(unlockOptions[captureIndex]));
+            var recipe = unlockOptions[i];
+            var cardUI = RecipeOptionsUI[i];
+            var button = cardUI.GetComponentInChildren<Button>();
+
+            cardUI.gameObject.SetActive(true);
+            cardUI.Init(recipe);
+
+            button.onClick.RemoveAllListeners();
+            button.onClick.AddListener(() => UnlockRecipe(recipe));
         }
 
         parent.Show();

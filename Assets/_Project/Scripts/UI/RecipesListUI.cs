@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -9,7 +10,7 @@ public class RecipesListUI : MonoBehaviour {
     [SerializeField] Button showButton;
     [SerializeField] Button hideButton;
 
-    public int recipeCount = 0;
+    readonly HashSet<CardSO> shownRecipes = new();
 
     void Awake()
     {
@@ -20,14 +21,22 @@ public class RecipesListUI : MonoBehaviour {
     void Start()
     {
         CardManager.Instance.OnRecipeUnlocked += OnRecipeUnlocked;
-        var unlockedRecipes = CardManager.Instance.UnlockedRecipes;
+        foreach (var recipe in CardManager.Instance.UnlockedRecipes)
+            AddRecipeUI(recipe);
+    }
 
-        if(recipeCount != unlockedRecipes.Count) {
-            foreach(var recipe in CardManager.Instance.UnlockedRecipes) {
-                Instantiate(recipeUIPrefab, recipeUIParent).Init(recipe);
-                recipeCount++;
-            }
-        }
+    void OnDestroy()
+    {
+        if (CardManager.Instance != null)
+            CardManager.Instance.OnRecipeUnlocked -= OnRecipeUnlocked;
+    }
+
+    void OnRecipeUnlocked(object sender, OnRecipeUnlockedArgs e) => AddRecipeUI(e.recipe);
+
+    void AddRecipeUI(CardSO recipe)
+    {
+        if (!shownRecipes.Add(recipe)) return;
+        Instantiate(recipeUIPrefab, recipeUIParent).Init(recipe);
     }
 
     void Update()
@@ -35,11 +44,6 @@ public class RecipesListUI : MonoBehaviour {
         if(Input.GetKeyDown(KeyCode.Escape)) Hide();
     }
 
-    void OnRecipeUnlocked(object sender, OnRecipeUnlockedArgs e)
-    {
-        Instantiate(recipeUIPrefab, recipeUIParent).Init(e.recipe);
-        recipeCount++;
-    }
 
     void Show()
     {

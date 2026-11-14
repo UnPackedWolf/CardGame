@@ -36,14 +36,17 @@ public class Card {
             return false;
         }
 
-        if(!target.TryPlayCard(this)) return false;
+        player.ReduceStamina(cardSO.staminaCost);
 
-        if(GameManager.Instance.CurrentPhase == GamePhase.PlayerTurn) 
-            player.ReduceStamina(cardSO.staminaCost);
+        if (!target.TryPlayCard(this)) {
+            player.AddStamina(cardSO.staminaCost);
+            return false;
+        }
+
         usesLeft--;
-
         OnUsesLeftChanged?.Invoke(this, EventArgs.Empty);
         if(IsDepleted) CardManager.Instance.RemoveCard(this);
+        
         return true;
     }
 

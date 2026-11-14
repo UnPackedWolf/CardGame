@@ -50,6 +50,11 @@ public class PlayerController : MonoBehaviour {
         currentStamina -= amount;
     }
 
+    public void AddStamina(int amount)
+    {
+        currentStamina += amount;
+    }
+
     public void TakeDamage(int damage)
     {
         currentHealth -= damage;
