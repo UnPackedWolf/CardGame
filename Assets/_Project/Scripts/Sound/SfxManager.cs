@@ -7,13 +7,15 @@ public class SfxManager : MonoBehaviour
 
 
     [SerializeField] int poolSize = 8;
+    [SerializeField] float startingVolume = 0.1f;
     [SerializeField] SoundEffect invalidActionSfx;
 
-    float globalVolume = 0.5f;
+    float globalVolume;
     AudioSource[] sources;
 
     private void Awake()
     {
+        globalVolume = startingVolume;
         if (Instance != null && Instance != this)
         {
             Destroy(gameObject);

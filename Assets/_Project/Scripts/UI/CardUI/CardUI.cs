@@ -14,6 +14,11 @@ public class CardUI : MonoBehaviour {
     [SerializeField] TextMeshProUGUI staminaCostText;
     [SerializeField] TextMeshProUGUI useCountText;
     [SerializeField] Image sprite;
+    [SerializeField] CardSO cardSO;
+
+    void Start() {
+        if(cardSO != null) Init(cardSO);
+    }
 
     public void Init(CardSO cardSO) {
         nameText.text = cardSO.cardName;
