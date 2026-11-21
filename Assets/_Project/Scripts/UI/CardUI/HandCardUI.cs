@@ -9,17 +9,17 @@ public class HandCardUI : MonoBehaviour, IPointerDownHandler, IPointerEnterHandl
     static Vector2 PointerPosition => Input.mousePosition;
     static bool LeftPressed        => Input.GetMouseButtonDown(0);
     static bool LeftReleased       => Input.GetMouseButtonUp(0);
-    static bool CraftPressed       => Input.GetMouseButtonDown(1);
+    static bool RightPressed       => Input.GetMouseButtonDown(1);
 
     public Card Card => card;
+    public bool IsMaterial => MaterialIndex >= 0;
     public Vector2 TargetPos { get; set; }
     public float TargetRot { get; set; }
+    public int MaterialIndex { get; set; } = -1;
 
     [SerializeField] SoundEffect cardHoverSound;
     [SerializeField] CardUI cardUI;
     [SerializeField] Image cardBody;
-    [SerializeField] Vector2 carriedStackOffset = new Vector2(30f, -20f); // per-card offset, in canvas units
-    [SerializeField] float stackSpeed = 15f;
     [SerializeField] float moveSpeed = 15f;
     [SerializeField] float dragThreshold = 10f; // pixels moved before a press counts as a drag
     [SerializeField] float hoverLift = 60f; 
@@ -29,6 +29,7 @@ public class HandCardUI : MonoBehaviour, IPointerDownHandler, IPointerEnterHandl
     [SerializeField] float shrinkEndY = 0.8f;        // normalized screen height where it reaches min scale
     [SerializeField] float minCarriedScale = 0.6f;   // smallest scale while carried
     [SerializeField] float scaleSpeed = 15f;
+    [SerializeField] float materialScale = 0.66f;
     
     readonly Collider2D[] colBuffer = new Collider2D[32];
     readonly List<IInteractCardTarget> seenTargets = new(32);
@@ -40,7 +41,6 @@ public class HandCardUI : MonoBehaviour, IPointerDownHandler, IPointerEnterHandl
     Camera uiCam;
     Card card;
     Vector2 pressPos;
-    Vector3 stackOffsetCurrent;
     bool isCarried;
     bool clickHold;
     bool moved;
@@ -90,6 +90,10 @@ public class HandCardUI : MonoBehaviour, IPointerDownHandler, IPointerEnterHandl
             targetScale = hoverScale;
         }
 
+        if(IsMaterial) {
+            targetScale = materialScale;
+        }
+
         float k = 1f - Mathf.Exp(-moveSpeed * Time.unscaledDeltaTime);
         rt.anchoredPosition = Vector2.Lerp(rt.anchoredPosition, targetPos, k);
         rt.localRotation = Quaternion.Lerp(rt.localRotation, Quaternion.Euler(0, 0, targetRot), k);
@@ -98,6 +102,9 @@ public class HandCardUI : MonoBehaviour, IPointerDownHandler, IPointerEnterHandl
 
     // ---------- Hover ----------
     public void OnPointerEnter(PointerEventData e) {
+        if(handUI.HoveredCard != null && handUI.HoveredCard != this) return;
+        if(IsMaterial) return;
+
         isHovered = true;
         handUI.HoveredCard = this;
         if (!isCarried) transform.SetAsLastSibling();
@@ -115,22 +122,28 @@ public class HandCardUI : MonoBehaviour, IPointerDownHandler, IPointerEnterHandl
 
     // ---------- Pick up ----------
     public void OnPointerDown(PointerEventData e) {
-        if(e.button != PointerEventData.InputButton.Left) return;
+        if(!isCarried && e.button == PointerEventData.InputButton.Right) {
+            if(!IsMaterial) {
+                handUI.AddMaterial(this);
+            } else {
+                handUI.RemoveMaterial(this);
+            }
+                
+            return;
+        }
 
-        stackOffsetCurrent = Vector3.zero;
+        if(isCarried || e.button != PointerEventData.InputButton.Left) return;
 
+        if(IsMaterial) handUI.RemoveMaterial(this);
         isCarried = true;
         clickHold = false;
         moved = false;
         pressPos = e.position;
         uiCam = e.pressEventCamera;
-        cardBody.raycastTarget = false;
 
         transform.SetAsLastSibling();
         rt.localRotation = Quaternion.identity;
-        rt.localScale = Vector3.one;
-
-        handUI.AddCarriedCard(this);
+        //rt.localScale = Vector3.one;
 
         if (RectTransformUtility.ScreenPointToWorldPointInRectangle(handUI.Rt, e.position, uiCam, out var world))
             grabOffset = rt.TransformPoint(rt.rect.center) - world;
@@ -143,16 +156,9 @@ public class HandCardUI : MonoBehaviour, IPointerDownHandler, IPointerEnterHandl
 
         grabOffset = Vector3.Lerp(grabOffset, Vector3.zero, 1f - Mathf.Exp(-centerSpeed * dt));
 
-        // Spread carried cards around the pointer, centered on the group
-        int count = handUI.CarriedCards.Count;
-        int index = Mathf.Max(0, handUI.CarriedCards.IndexOf(this));
-        float slot = index - (count - 1) * 0.5f;
-        Vector3 targetStack = handUI.Rt.TransformVector(carriedStackOffset * slot);
-        stackOffsetCurrent = Vector3.Lerp(stackOffsetCurrent, targetStack, 1f - Mathf.Exp(-stackSpeed * dt));
-
         if (RectTransformUtility.ScreenPointToWorldPointInRectangle(handUI.Rt, pos, uiCam, out var world)) {
             Vector3 pivotToCenter = rt.TransformPoint(rt.rect.center) - rt.position;
-            rt.position = world + grabOffset + stackOffsetCurrent - pivotToCenter;
+            rt.position = world + grabOffset - pivotToCenter;
         }
 
         // Smaller the higher the card is on screen, down to minCarriedScale
@@ -160,19 +166,18 @@ public class HandCardUI : MonoBehaviour, IPointerDownHandler, IPointerEnterHandl
         float targetScale = Mathf.Lerp(1f, minCarriedScale, t);
         rt.localScale = Vector3.Lerp(rt.localScale, Vector3.one * targetScale, 1f - Mathf.Exp(-scaleSpeed * dt));
 
-        if (!moved && (pos - pressPos).sqrMagnitude > dragThreshold * dragThreshold)
+        if(!moved && (pos - pressPos).sqrMagnitude > dragThreshold * dragThreshold)
             moved = true;
 
-        bool isOneCardCarried = handUI.CarriedCards.Count == 1;
-        if(isOneCardCarried) UpdateHighlight(pos);
+        UpdateHighlight(pos);
 
-        if (CraftPressed) {  
-            handUI.ConfirmCraft();
-        } else if (clickHold) {
-            if (LeftPressed && handUI.HoveredCard == null) //second click drops if not hovering another card
-                EndCarry(isOneCardCarried);  
+        if (clickHold) {
+            if(RightPressed)
+                EndCarry(false);
+            else if (LeftPressed)
+                EndCarry(true);  
         } else if (LeftReleased) {
-            if (moved && isOneCardCarried) EndCarry(isOneCardCarried); //Only consider a hold-drag if only one card is carried
+            if (moved) EndCarry(true);
             else clickHold = true;
         }
     }
@@ -181,8 +186,6 @@ public class HandCardUI : MonoBehaviour, IPointerDownHandler, IPointerEnterHandl
         isCarried = false;
         clickHold = false;
         StartCoroutine(DisableRaycastTargetFor(0.25f));
-        
-        handUI.RemoveCarriedCard(this);
 
         if (tryUse && TryGetTarget(Input.mousePosition, out var target))
             card.TryUseCard(target);
