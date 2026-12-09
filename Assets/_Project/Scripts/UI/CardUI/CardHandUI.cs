@@ -43,7 +43,10 @@ public class CardHandUI : MonoBehaviour {
         if(pendingMaterials.Count == 0) return;
 
         if(Input.GetMouseButtonDown(1)) rightClickHeld = true;
-        if(Input.GetMouseButtonUp(1)) rightClickHeld = false;
+        if (Input.GetMouseButtonUp(1)) {
+            rightClickHeld = false;
+            holdDurationToCraftTimer = 0f;
+        }
 
         if (rightClickHeld) {
             holdDurationToCraftTimer += Time.deltaTime;
