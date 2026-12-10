@@ -226,20 +226,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HandCardUI
   cardHoverSound: {fileID: 11400000, guid: 2cf800e9ea6fc8d4fb629b1c13963989, type: 2}
-  cardDropSound: {fileID: 11400000, guid: 08b03b5cb896477439dc63f3ebf52181, type: 2}
   cardUI: {fileID: 6833060841236730325}
   cardBody: {fileID: 3325310415730175045}
   moveSpeed: 15
   dragThreshold: 10
-  hoverLift: 300
-  hoverScale: 1.15
+  hoverLift: 250
+  hoverScale: 1.05
   centerSpeed: 20
   shrinkStartY: 0.1
   shrinkEndY: 0.25
   minCarriedScale: 0.6
   scaleSpeed: 15
-  carriedStackOffset: {x: 60, y: -120}
-  stackSpeed: 15
+  materialScale: 0.66
 --- !u!114 &3325310415730175045 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 1135909269715295005, guid: ec9edd5d7f7483d4680d2a1593847181, type: 3}

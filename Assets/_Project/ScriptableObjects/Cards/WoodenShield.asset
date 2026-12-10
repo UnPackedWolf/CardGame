@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c6ee323f9c23c9e4b90678e139fb5969, type: 3}
+  m_Name: WoodenShield
+  m_EditorClassIdentifier: Assembly-CSharp::InteractCardSO
+  sprite: {fileID: 21300000, guid: 13dc3c5c596dc614ba47bf1e232501dd, type: 3}
+  cardName: Wooden Shield
+  description: Blocks 5 damage from incoming attacks
+  useLimit: 3
+  staminaCost: 0
+  damage: 0
+  targetAllInColumn: 0
+  blockValue: 5
+  woodGathering: 0
+  stoneGathering: 0
+  buildingPrefab: {fileID: 0}
+  craftingMaterials:
+  - cardSO: {fileID: 11400000, guid: 9bca1dd253e9b3841895bda027af2813, type: 2}
+    amount: 2

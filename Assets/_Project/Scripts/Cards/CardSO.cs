@@ -1,5 +1,7 @@
 using UnityEngine;
 
+public enum EquipmentType {Shield, Helmet, Chestplate, Pants}
+
 [CreateAssetMenu(menuName = "ScriptableObjects/Cards/BasicCard")]
 public class CardSO : ScriptableObject {
 
@@ -15,6 +17,10 @@ public class CardSO : ScriptableObject {
     [Header("Damage")]
     public int damage;
     public bool targetAllInColumn;
+
+    [Header("equipment")]
+    public int blockValue;
+    public EquipmentType equipmentType;
 
     [Header("Gathering")]
     public int woodGathering;

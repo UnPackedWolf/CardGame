@@ -4,10 +4,12 @@ using UnityEngine;
 
 public class OnRecipeUnlockedArgs : EventArgs { public CardSO recipe; }
 public class OnCardAddedArgs : EventArgs { public Card card; }
+public class OnCardRemovedArgs : EventArgs { public Card card; }
 public class CardManager : MonoBehaviour {
     
     public event EventHandler<OnRecipeUnlockedArgs> OnRecipeUnlocked;
     public event EventHandler<OnCardAddedArgs> OnCardAdded;
+    public event EventHandler<OnCardRemovedArgs> OnCardRemoved;
 
     public static CardManager Instance { get; private set; }
     public IReadOnlyList<CardSO> UnlockedRecipes => unlockedRecipes;
@@ -47,8 +49,8 @@ public class CardManager : MonoBehaviour {
 
     public void RemoveCard(Card card)
     {
-        card.InvokeRemoveCard();
         cards.Remove(card);
+        OnCardRemoved.Invoke(this, new(){card = card});
     }
 
     public List<CardSO> GetRandomLockedRecipes(int count)

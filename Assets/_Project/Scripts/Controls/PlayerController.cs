@@ -1,10 +1,14 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
-public class PlayerController : MonoBehaviour {
+public class PlayerController : MonoBehaviour, IInteractCardTarget {
 
     public event Action OnPlayerEndTurn;
     public event Action OnPlayerKilled;
+
+    static readonly int attackHash = Animator.StringToHash("Attack");
 
     public static PlayerController Instance { get; private set; }
     public int Health => health;
@@ -17,7 +21,8 @@ public class PlayerController : MonoBehaviour {
     [SerializeField] SoundEffect attackSound;
     
     Animator animator;
-    static readonly int attackHash = Animator.StringToHash("Attack");
+    Dictionary<EquipmentType, Card> equippedCardByType;
+    
     int currentHealth;
     int currentStamina;
 
@@ -27,6 +32,12 @@ public class PlayerController : MonoBehaviour {
         currentStamina = stamina;
 
         animator = GetComponentInChildren<Animator>();
+
+        equippedCardByType = new();
+        foreach(EquipmentType equipmentType in (EquipmentType[])Enum.GetValues(typeof(EquipmentType)))
+        {
+            equippedCardByType[equipmentType] = null;
+        }
     }
 
     void Start()
@@ -57,7 +68,18 @@ public class PlayerController : MonoBehaviour {
 
     public void TakeDamage(int damage)
     {
-        currentHealth -= damage;
+        var damageBlock = 0;
+        foreach(var type in equippedCardByType.Keys.ToList()) {
+            if(equippedCardByType[type] == null) continue;
+            var equippedCard = equippedCardByType[type];
+
+            damageBlock += equippedCard.CardSO.blockValue;
+            equippedCard.UsesLeft -= 1;
+            if(equippedCard.UsesLeft < 0)
+                equippedCardByType[type] = null;
+        }
+
+        currentHealth -= Math.Max(damage - damageBlock, 0);
         if (currentHealth <= 0) {
             Destroy(gameObject);
             OnPlayerKilled?.Invoke();
@@ -69,4 +91,22 @@ public class PlayerController : MonoBehaviour {
         OnPlayerEndTurn?.Invoke();
     }
 
+    public bool IsValidTarget(Card card) {
+        if(card.CardSO.blockValue > 0) return true;
+        
+        return false;
+    }
+
+    public bool TryPlayCard(Card card) {
+        if(equippedCardByType[card.CardSO.equipmentType] != null) return false;
+
+        equippedCardByType[card.CardSO.equipmentType] = card;
+        CardManager.Instance.RemoveCard(card);
+
+        return true;
+    }
+
+    public Transform GetTransform() {
+        return transform;
+    }
 }

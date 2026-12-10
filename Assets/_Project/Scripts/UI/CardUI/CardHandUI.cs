@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
@@ -17,7 +18,8 @@ public class CardHandUI : MonoBehaviour {
     [SerializeField] float arcHeight = 50f;
     [SerializeField] float holdDurationToCraft = 0.5f;
 
-    readonly List<HandCardUI> cards = new();
+    readonly Dictionary<Card, HandCardUI> cardUIByCard = new();
+    readonly List<HandCardUI> cardUIs = new();
     readonly List<HandCardUI> pendingMaterials = new();
     RectTransform rt;
     Image craftingUIBackground;
@@ -33,7 +35,9 @@ public class CardHandUI : MonoBehaviour {
         craftingUIBackground = craftingUILayout.GetComponent<Image>();
 
         CardManager.Instance.OnCardAdded += OnCardAdded;
-        if(cards.Count == 0 && CardManager.Instance.Cards.Count > 0)
+        CardManager.Instance.OnCardRemoved += OnCardRemoved;
+
+        if(cardUIs.Count == 0 && CardManager.Instance.Cards.Count > 0)
             foreach(var card in CardManager.Instance.Cards) AddCard(card);
 
         confirmCraft.onClick.AddListener(() => ConfirmCraft());
@@ -63,33 +67,37 @@ public class CardHandUI : MonoBehaviour {
         AddCard(e.card);
     }
 
+    void OnCardRemoved(object sender, OnCardRemovedArgs e) {
+        RemoveCard(cardUIByCard[e.card]);
+    }
+
     HandCardUI AddCard(Card card) {
         var cardUI = Instantiate(cardPrefab, transform);
         cardUI.Init(card, this);
-        cards.Add(cardUI);
+        cardUIs.Add(cardUI);
+        cardUIByCard[card] = cardUI;
         Layout();
 
-        card.OnCardRemoved += (_, _) => RemoveCard(cardUI);
         return cardUI;
     }
 
     void RemoveCard(HandCardUI card) {
         if (card.MaterialIndex >= 0) RemoveMaterial(card);
-        cards.Remove(card);
-
+        cardUIs.Remove(card);
         Destroy(card.gameObject);
+        
         Layout();
     }
 
     void Layout() {
-        int n = cards.Count;
+        int n = cardUIs.Count;
         if (n == 0) return;
 
         float width = Mathf.Min(cardSpacing * (n - 1), maxHandWidth);
         float angleRange = maxArcAngle * Mathf.Min(1f, n / 5f);
 
         for (int i = 0; i < n; i++) {
-            var card = cards[i];
+            var card = cardUIs[i];
 
             if(card.IsMaterial) {
                 var slot = (RectTransform)craftingUILayout.transform.GetChild(card.MaterialIndex);
@@ -122,8 +130,8 @@ public class CardHandUI : MonoBehaviour {
     }
 
     public void RefreshSiblingOrder() {
-        for (int i = 0; i < cards.Count; i++)
-            cards[i].transform.SetSiblingIndex(i);
+        for (int i = 0; i < cardUIs.Count; i++)
+            cardUIs[i].transform.SetSiblingIndex(i);
     }
 
     public void AddMaterial(HandCardUI cardUI) {

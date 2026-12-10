@@ -6329,6 +6329,7 @@ GameObject:
   - component: {fileID: 1363424230}
   - component: {fileID: 1363424231}
   - component: {fileID: 1363424232}
+  - component: {fileID: 1363424233}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -6381,6 +6382,52 @@ SortingGroup:
   m_SortingOrder: 0
   m_SortAtRoot: 0
   m_Sort3DAs2D: 0
+--- !u!61 &1363424233
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1363424229}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0.63}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 3, y: 3}
+  m_EdgeRadius: 0
 --- !u!1 &1366668699
 GameObject:
   m_ObjectHideFlags: 0
@@ -11538,14 +11585,14 @@ MonoBehaviour:
   startingRecipes:
   - {fileID: 11400000, guid: 73585ce7b6cc9b84c96f4760b8bcf7e1, type: 2}
   - {fileID: 11400000, guid: 909c000b7e20a5241ae9da893ee457f5, type: 2}
+  - {fileID: 11400000, guid: cab2614d3da7945428ba84b90a3e1697, type: 2}
   allRecipes:
   - {fileID: 11400000, guid: 56ce1cfa111e5da4db468f472b272075, type: 2}
   - {fileID: 11400000, guid: 8afef7f2c73c20b4db209bb36c4a8ca4, type: 2}
   - {fileID: 11400000, guid: 1e82ba5d94e4b4f41a15f73f0cef69fb, type: 2}
-  - {fileID: 11400000, guid: 73585ce7b6cc9b84c96f4760b8bcf7e1, type: 2}
   - {fileID: 11400000, guid: 4440b1a0b742cfc44b8088148f37c7e3, type: 2}
   - {fileID: 11400000, guid: 77ecc531a7e8f3f42b5f1c41f7a92263, type: 2}
-  maxCards: 7
+  maxCards: 10
 --- !u!222 &5514824793176682492
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -11702,7 +11749,7 @@ MonoBehaviour:
   craftingUILayout: {fileID: 637164460}
   confirmCraft: {fileID: 1469559696}
   cardSpacing: 200
-  maxHandWidth: 1400
+  maxHandWidth: 1800
   maxArcAngle: 10
   arcHeight: 50
   holdDurationToCraft: 0.5
