@@ -21,13 +21,18 @@ MonoBehaviour:
     isEnemy: 1
   - prefabs:
     - {fileID: 5495968749513584593, guid: 98e3ff4e4a0da8340b7610b7bfba757c, type: 3}
-    minAmount: 6
-    maxAmount: 8
+    minAmount: 4
+    maxAmount: 6
     isEnemy: 0
   - prefabs:
     - {fileID: 3392418562399636512, guid: 4d012f66312eeef4fa6db736037b941c, type: 3}
-    minAmount: 6
-    maxAmount: 8
+    minAmount: 4
+    maxAmount: 6
+    isEnemy: 0
+  - prefabs:
+    - {fileID: 5495968749513584593, guid: e1c2e793b0c784f4d8f1f0dd186d6fbc, type: 3}
+    minAmount: 4
+    maxAmount: 6
     isEnemy: 0
   locationName: Battle
   defaultChance: 0

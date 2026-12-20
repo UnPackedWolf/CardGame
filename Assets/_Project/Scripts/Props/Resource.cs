@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class Resource : MonoBehaviour, IInteractCardTarget {
     
-    enum ResourceType { Wood, Stone }
+    enum ResourceType { Wood, Stone, Fiber }
 
     [SerializeField] CardSO cardSO;
     [SerializeField] ResourceType resourceType;
@@ -11,7 +11,9 @@ public class Resource : MonoBehaviour, IInteractCardTarget {
 
     public bool IsValidTarget(Card card)
     {
-        return (resourceType == ResourceType.Wood && card.CardSO.woodGathering > 0) || (resourceType == ResourceType.Stone && card.CardSO.stoneGathering > 0);
+        return (resourceType == ResourceType.Wood && card.CardSO.woodGathering > 0) 
+                || (resourceType == ResourceType.Stone && card.CardSO.stoneGathering > 0)
+                || (resourceType == ResourceType.Fiber && card.CardSO.fiberGathering > 0);
     }
 
     public bool TryPlayCard(Card card)
@@ -24,6 +26,9 @@ public class Resource : MonoBehaviour, IInteractCardTarget {
                 break;
             case ResourceType.Stone:
                 amount = card.CardSO.stoneGathering;
+                break;
+            case ResourceType.Fiber:
+                amount = card.CardSO.fiberGathering;
                 break;
         }
 

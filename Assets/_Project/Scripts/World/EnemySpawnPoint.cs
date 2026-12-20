@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class PropSpawnPoint : MonoBehaviour, IInteractCardTarget {
+public class EnemySpawnPoint : MonoBehaviour{
     
     public GameObject Prop => prop;
     public bool HasProp => prop != null;
@@ -16,21 +16,5 @@ public class PropSpawnPoint : MonoBehaviour, IInteractCardTarget {
         if(isEnemy && prop.TryGetComponent(out Enemy enemy)) enemy.SetColumn(column);
 
         return prop;
-    }
-
-    public bool IsValidTarget(Card card)
-    {
-        return card.CardSO.buildingPrefab != null && !HasProp;
-    }
-
-    public bool TryPlayCard(Card card)
-    {
-        Instantiate(card.CardSO.buildingPrefab, transform.position, Quaternion.identity, propsParent);
-        return true;
-    }
-
-    public Transform GetTransform()
-    {
-        return transform;
     }
 }

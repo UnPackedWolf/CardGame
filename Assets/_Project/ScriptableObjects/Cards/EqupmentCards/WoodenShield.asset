@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::InteractCardSO
   sprite: {fileID: 21300000, guid: 13dc3c5c596dc614ba47bf1e232501dd, type: 3}
   cardName: Wooden Shield
-  description: Blocks 5 damage from incoming attacks
+  description: Blocks 2 damage from incoming attacks
   useLimit: 6
   staminaCost: 0
   damage: 0

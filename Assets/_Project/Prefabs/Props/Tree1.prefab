@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2183513192516198131}
   - component: {fileID: 8290532785469319381}
-  m_Layer: 20
+  m_Layer: 0
   m_Name: Upper
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -101,7 +101,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6301821057677587991}
   - component: {fileID: 7294840798062428417}
-  m_Layer: 20
+  m_Layer: 0
   m_Name: Shadow
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -194,7 +194,7 @@ GameObject:
   - component: {fileID: 3947018856905776840}
   - component: {fileID: 8220155521900392313}
   - component: {fileID: 1879742325113763707}
-  m_Layer: 20
+  m_Layer: 0
   m_Name: Tree1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -304,7 +304,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4323151835896695386}
   - component: {fileID: 7292720804176927125}
-  m_Layer: 20
+  m_Layer: 0
   m_Name: Lower
   m_TagString: Untagged
   m_Icon: {fileID: 0}

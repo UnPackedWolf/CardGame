@@ -19,7 +19,10 @@ MonoBehaviour:
   staminaCost: 1
   damage: 3
   targetAllInColumn: 0
+  blockValue: 0
+  equipmentType: 0
   woodGathering: 1
   stoneGathering: 1
+  fiberGathering: 1
   buildingPrefab: {fileID: 0}
   craftingMaterials: []

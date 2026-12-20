@@ -7,7 +7,7 @@ public class PropSpawner : MonoBehaviour {
     public IReadOnlyDictionary<int, List<Enemy>> EnemiesByColumns => enemiesByColumns;
 
     [SerializeField] LocationDataSO[] tilePropDataSOs;
-    [SerializeField] List<PropSpawnPoint> enemySpawnPoints;
+    [SerializeField] List<EnemySpawnPoint> enemySpawnPoints;
     [SerializeField] Transform player;
     [SerializeField] Vector2 levelXRange;
     [SerializeField] Vector2 levelYRange;
@@ -19,13 +19,13 @@ public class PropSpawner : MonoBehaviour {
 
     readonly Dictionary<int, List<Enemy>> enemiesByColumns = new(){{0, new()}, {1, new()}, {2, new()}};
     readonly List<GameObject> props = new();
-    List<PropSpawnPoint> freeEnemySpawnPoints;
+    List<EnemySpawnPoint> freeEnemySpawnPoints;
 
     void Awake()
     {
         Instance = this;
 
-        freeEnemySpawnPoints = new List<PropSpawnPoint>(enemySpawnPoints);
+        freeEnemySpawnPoints = new List<EnemySpawnPoint>(enemySpawnPoints);
     }
 
     void Start()
@@ -139,6 +139,6 @@ public class PropSpawner : MonoBehaviour {
         foreach (var col in enemiesByColumns)
             col.Value.Clear();
 
-        freeEnemySpawnPoints = new List<PropSpawnPoint>(enemySpawnPoints);
+        freeEnemySpawnPoints = new List<EnemySpawnPoint>(enemySpawnPoints);
     }
 }

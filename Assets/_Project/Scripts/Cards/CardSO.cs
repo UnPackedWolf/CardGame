@@ -25,6 +25,7 @@ public class CardSO : ScriptableObject {
     [Header("Gathering")]
     public int woodGathering;
     public int stoneGathering;
+    public int fiberGathering;
 
     [Header("Building")]
     public GameObject buildingPrefab;
